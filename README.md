@@ -14,11 +14,6 @@ Fügt Umfragen unter Beiträgen hinzu. Besucher können abstimmen und optional R
 
 ## Installation
 
-### Via WordPress (Plugin-Verzeichnis)
-
-1. Plugin im [WordPress Plugin-Verzeichnis](https://wordpress.org/plugins/) suchen
-2. „Jetzt installieren“ → „Aktivieren“
-
 ### Manuell
 
 1. [Repository als ZIP herunterladen](https://github.com/USERNAME/beitragsumfragen/archive/refs/heads/main.zip) und entpacken
