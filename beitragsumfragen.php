@@ -106,6 +106,8 @@ class MW_Online_Polls {
                 'question' => sanitize_text_field( $_POST['question'] ),
                 'answers' => $answers,
                 'comment_field' => isset( $_POST['comment_field'] ) ? true : false,
+                'comment_link' => isset( $_POST['comment_link'] ) ? true : false,
+                'comment_link_text' => ! empty( $_POST['comment_link_text'] ) ? sanitize_text_field( $_POST['comment_link_text'] ) : 'Optional: Ein Kommentar schreiben',
                 'is_default' => isset( $_POST['is_default'] ) ? true : false,
             ];
 
@@ -199,8 +201,13 @@ class MW_Online_Polls {
                         <tr>
                             <th>Optionen</th>
                             <td>
-                                <label><input type="checkbox" name="comment_field" <?php checked( $editing_set && $editing_set['comment_field'] ); ?>> Kommentarfeld anzeigen</label><br>
-                                <label><input type="checkbox" name="is_default" <?php checked( $editing_set && $editing_set['is_default'] ); ?>> Als Globaler Standard</label>
+                                <label><input type="checkbox" name="comment_field" <?php checked( $editing_set && $editing_set['comment_field'] ); ?>> Freitext-Rückmeldung anzeigen</label>
+                                <p class="description" style="margin: 2px 0 10px 0;">Nur im Dashboard sichtbar – nicht öffentlich wie WordPress-Kommentare.</p>
+                                <label><input type="checkbox" name="comment_link" <?php checked( $editing_set && !empty($editing_set['comment_link']) ); ?>> Link zur WordPress-Kommentarfunktion anzeigen</label><br>
+                                <label style="display:block; margin-top: 6px;">Link-Text:</label>
+                                <input type="text" name="comment_link_text" class="regular-text" style="margin-top: 4px;" placeholder="Optional: Ein Kommentar schreiben" value="<?php echo esc_attr( $editing_set && !empty($editing_set['comment_link_text']) ? $editing_set['comment_link_text'] : 'Optional: Ein Kommentar schreiben' ); ?>">
+                                <p class="description">Erscheint nach der Abstimmung unter den Ergebnissen.</p>
+                                <label style="display:block; margin-top: 10px;"><input type="checkbox" name="is_default" <?php checked( $editing_set && $editing_set['is_default'] ); ?>> Als Globaler Standard</label>
                             </td>
                         </tr>
                     </table>
@@ -300,7 +307,7 @@ class MW_Online_Polls {
                     <th width="20%">Beitrag</th>
                     <th width="10%">Stimmen</th>
                     <th width="30%">Verteilung</th>
-                    <th width="30%">Kommentare</th>
+                    <th width="30%">Rückmeldungen</th>
                     <th width="10%">Aktionen</th>
                 </tr>
             </thead>
@@ -356,7 +363,7 @@ class MW_Online_Polls {
                                 endforeach;
                                 echo '</div>';
                             else:
-                                echo '<span style="color:#ccc;">Keine Kommentare</span>';
+                                echo '<span style="color:#ccc;">Keine Rückmeldungen</span>';
                             endif;
                             ?>
                         </td>
@@ -452,6 +459,8 @@ class MW_Online_Polls {
             .mw-poll-legacy-group { margin-bottom: 15px; }
             .mw-poll-legacy-question { font-size: 0.9em; font-weight: bold; color: #666; margin-bottom: 5px; font-style: italic; }
             .mw-poll-legacy-item { color: #888; font-size: 0.9em; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+            .mw-poll-comment-link { display: inline-block; margin-top: 15px; color: #0073aa; text-decoration: none; font-size: 0.95em; }
+            .mw-poll-comment-link:hover { text-decoration: underline; color: #005177; }
             ";
             wp_add_inline_style( 'wp-block-library', $css ); 
         }
@@ -495,7 +504,7 @@ class MW_Online_Polls {
 
                 <form class="mw-poll-form" data-post-id="<?php echo $post_id; ?>">
                     <?php if ( ! empty( $target_set['comment_field'] ) ): ?>
-                        <textarea name="comment" class="mw-poll-comment" placeholder="Optional: Ihr Kommentar..." rows="2"></textarea>
+                        <textarea name="comment" class="mw-poll-comment" placeholder="Optional: Ihre Rückmeldung..." rows="2"></textarea>
                     <?php endif; ?>
                     
                     <div class="mw-poll-buttons">
@@ -670,6 +679,13 @@ class MW_Online_Polls {
                         </div>
                     </div>
                 <?php endforeach; ?>
+            <?php endif; ?>
+
+            <!-- Link zur WordPress-Kommentarfunktion -->
+            <?php if ( $set && ! empty( $set['comment_link'] ) ): 
+                $link_text = ! empty( $set['comment_link_text'] ) ? $set['comment_link_text'] : 'Optional: Ein Kommentar schreiben';
+            ?>
+                <a class="mw-poll-comment-link" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>#respond">&#128172; <?php echo esc_html( $link_text ); ?></a>
             <?php endif; ?>
 
             <!-- Legacy Gruppiert -->
