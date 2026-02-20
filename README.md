@@ -61,10 +61,6 @@ Unter **Umfragen** → **Auswertung / Dashboard**:
 - WordPress 5.0 oder höher
 - PHP 7.4 oder höher
 
-## Lizenz
-
-[Lizenz hier einfügen, z.B. GPL v2 or later]
-
 ## Autor
 
 **Dennis Belozerkowez**  
