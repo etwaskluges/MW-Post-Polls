@@ -4,13 +4,13 @@ Fügt Umfragen unter Beiträgen hinzu. Besucher können abstimmen und optional R
 
 ## Screenshots
 
-| Plugin-Aktivierung | Frage-Sets verwalten |
+| Frage-Sets verwalten | Abstimmung im Frontend |
 |---|---|
-| ![Plugin in der WordPress-Pluginliste](Screenshots/MW-Beitragsumfragen-Plugininstall.png) | ![Backend: Frage-Sets erstellen und bearbeiten](Screenshots/MW-Beitragsumfragen-Editor.png) |
+| ![Backend: Frage-Sets erstellen und bearbeiten](Screenshots/MW-Beitragsumfragen-Editor.png) | ![Umfrage unter einem Beitrag](Screenshots/MW-Beitragsumfragen-Abstimmung.png) |
 
-| Abstimmung im Frontend | Auswertung / Dashboard |
-|---|---|
-| ![Umfrage unter einem Beitrag](Screenshots/MW-Beitragsumfragen-Abstimmung.png) | ![Dashboard mit Abstimmungsergebnissen](Screenshots/MW-Beitragsumfragen.webp) |
+| Auswertung / Dashboard |
+|---|
+| ![Dashboard mit Abstimmungsergebnissen](Screenshots/MW-Beitragsumfragen.webp) |
 
 ## Funktionen
 
